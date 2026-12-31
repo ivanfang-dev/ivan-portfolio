@@ -45,7 +45,7 @@ const entries: TimelineEntry[] = [
     title: 'Founder',
     organization: 'LionCity Tutors',
     period: 'Jun 2025 – Present',
-    description: `Built and launched a full-stack tuition-matching platform, processing over 100 matching requests within the first three months.
+    description: `Built and launched a full-stack tuition-matching platform that matched over 100 families in the last three months.
     Developed backend APIs using Express.js and MongoDB to handle tutor registration and parent requests.
     Engineered a Telegram bot to automate tutor profile updates, streamlining communication for 400+ active tutors.`,
   },

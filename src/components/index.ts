@@ -21,12 +21,11 @@ export { default as Footer } from './layout/Footer';
 export type { NavbarProps, NavItem } from './layout/Navbar';
 export type { FooterProps, SocialLink } from './layout/Footer';
 
+export { default as DotsHero } from './sections/DotsHero';
 export { default as Teardown } from './sections/Teardown';
 export { default as About } from './sections/About';
 export { default as Projects } from './sections/Projects';
 export { default as Experience } from './sections/Experience';
 export { default as Resume } from './sections/Resume';
-export type { AboutProps } from './sections/About';
-export type { ProjectsProps } from './sections/Projects';
 export type { ExperienceProps } from './sections/Experience';
 export type { ResumeProps } from './sections/Resume';

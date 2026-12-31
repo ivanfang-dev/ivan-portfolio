@@ -1,4 +1,4 @@
-import { Navbar, Teardown, About, Projects, Experience, Resume, Footer } from './components';
+import { Navbar, DotsHero, About, Projects, Experience, Resume, Footer } from './components';
 import { useScrollSpy } from './hooks';
 import { scrollToTop } from './utils/smoothScroll';
 import { motion, useScroll } from 'framer-motion';
@@ -11,14 +11,14 @@ function App() {
     <div className="min-h-screen bg-canvas">
       {/* Scroll progress bar */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-[3px] bg-ucla-blue origin-left z-[60]"
+        className="fixed top-0 left-0 right-0 h-[2px] bg-black origin-left z-[60]"
         style={{ scaleX: scrollYProgress }}
       />
 
       <Navbar />
 
       <main className="relative">
-        <Teardown />
+        <DotsHero />
         <About />
         <Projects />
         <Experience />

@@ -26,7 +26,7 @@ const OBJECT_FIT = {
 
 /**
  * The About photo, with someone hiding behind it. Each click boops the photo
- * and fills a gold ring around it — honest progress toward the reveal — until
+ * and fills a black ring around it — honest progress toward the reveal — until
  * the dog takes over in a burst of confetti. Click again to swap back.
  *
  * The photos are circular cut-outs, so the button, ring and focus outline are
@@ -106,14 +106,16 @@ const ExplosiveImage: React.FC<ExplosiveImageProps> = ({
   };
 
   const remaining = explosionThreshold - clicks;
-  const bubble: { text: string; tone: 'blue' | 'gold' } | null = revealed
-    ? { text: 'Meet the real star of the show 🐶', tone: 'gold' }
+  const bubble: string | null = revealed
+    ? 'Meet the real star of the show 🐶'
     : backToMe
-      ? { text: 'Okay, back to me 😄', tone: 'blue' }
+      ? 'Okay, back to me 😄'
       : clicks > 0
-        ? { text: remaining === 1 ? 'One more! 🐾' : `${remaining} more clicks 🐾`, tone: 'blue' }
+        ? remaining === 1
+          ? 'One more! 🐾'
+          : `${remaining} more clicks 🐾`
         : hint
-          ? { text: 'Psst, someone wants to say hi 🐾', tone: 'blue' }
+          ? 'Psst, someone wants to say hi 🐾'
           : null;
 
   const status = revealed
@@ -148,7 +150,7 @@ const ExplosiveImage: React.FC<ExplosiveImageProps> = ({
             cy="50"
             r="48.5"
             fill="none"
-            className="stroke-ucla-blue/15"
+            className="stroke-black/10"
             strokeWidth="0.8"
             initial={false}
             animate={{ opacity: clicks > 0 && !revealed ? 1 : 0 }}
@@ -159,7 +161,7 @@ const ExplosiveImage: React.FC<ExplosiveImageProps> = ({
             cy="50"
             r="48.5"
             fill="none"
-            className="stroke-ucla-gold"
+            className="stroke-black"
             strokeWidth="1"
             strokeLinecap="round"
             initial={false}
@@ -205,7 +207,7 @@ const ExplosiveImage: React.FC<ExplosiveImageProps> = ({
       <AnimatePresence mode="wait">
         {bubble && (
           <motion.div
-            key={bubble.text}
+            key={bubble}
             aria-hidden
             className="pointer-events-none absolute bottom-full left-1/2 mb-6 -translate-x-1/2 z-20"
             initial={{ opacity: 0, y: reduce ? 0 : 8, scale: reduce ? 1 : 0.9 }}
@@ -215,15 +217,11 @@ const ExplosiveImage: React.FC<ExplosiveImageProps> = ({
             style={{ transformOrigin: '50% 100%' }}
           >
             <span
-              className={`relative block w-max max-w-[17rem] rounded-xl px-3.5 py-2 text-sm font-medium shadow-[0_8px_24px_-8px_rgba(20,47,76,0.35)] ${
-                bubble.tone === 'gold' ? 'bg-ucla-gold text-ink' : 'bg-ucla-blue text-white'
-              }`}
+              className="relative block w-max max-w-[17rem] rounded-xl bg-[#eceef1] px-3.5 py-2 text-sm font-medium text-black"
             >
-              {bubble.text}
+              {bubble}
               <span
-                className={`absolute top-full left-1/2 -translate-x-1/2 border-x-[7px] border-t-[7px] border-x-transparent ${
-                  bubble.tone === 'gold' ? 'border-t-ucla-gold' : 'border-t-ucla-blue'
-                }`}
+                className="absolute top-full left-1/2 -translate-x-1/2 border-x-[7px] border-t-[7px] border-x-transparent border-t-[#eceef1]"
               />
             </span>
           </motion.div>

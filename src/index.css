@@ -1,7 +1,11 @@
 @import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/hanken-grotesk';
 @import "tailwindcss";
 
 @theme {
+  /* The dots hero and navbar. The rest of the site moves to it section by section. */
+  --font-hanken: 'Hanken Grotesk Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
   /* Neutral foundation — blue-tinted toward the brand hue (OKLCH).
      Every text/background pair below is verified ≥ WCAG AA. */
   --color-ink: oklch(24% 0.02 260);          /* #1a2029 */
