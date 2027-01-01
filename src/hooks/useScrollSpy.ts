@@ -37,6 +37,14 @@ export const useScrollSpy = (
       }
     }
     
+    // A short last section can't scroll up to the offset line, so reaching the
+    // bottom of the page counts as being in it.
+    const distanceToBottom =
+      document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+    if (window.scrollY > 0 && distanceToBottom < 40) {
+      currentSection = sectionIds[sectionIds.length - 1];
+    }
+
     setActiveSection(currentSection);
   }, [sectionIds, offset]);
 

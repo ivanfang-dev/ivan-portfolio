@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
 import { useNavigationScrollSpy } from '../../hooks/useScrollSpy';
 import { scrollToSection } from '../../utils/smoothScroll';
-import Button from '../ui/Button';
 
 export interface NavItem {
   id: string;
@@ -28,6 +27,7 @@ const Navbar: React.FC<NavbarProps> = ({ className = '' }) => {
     { id: 'projects', label: 'Projects', href: '#projects' },
     { id: 'experience', label: 'Experience', href: '#experience' },
     { id: 'resume', label: 'Resume', href: '#resume' },
+    { id: 'contact', label: 'Contact', href: '#contact' },
   ];
 
   // 'hero' is a sentinel: without it the spy falls back to the first item, lighting
@@ -78,19 +78,19 @@ const Navbar: React.FC<NavbarProps> = ({ className = '' }) => {
 
   return (
     <motion.nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-        isScrolled ? 'bg-white/70 backdrop-blur-xl border-b border-hairline' : 'bg-transparent'
+      className={`fixed top-0 left-0 right-0 z-50 font-hanken transition-colors duration-300 ${
+        isMobileMenuOpen ? 'bg-white' : isScrolled ? 'bg-white/85 backdrop-blur-xl' : 'bg-transparent'
       } ${className}`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1168px] px-6">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <motion.button
             onClick={() => handleNavClick('hero')}
-            className="inline-flex h-11 items-center text-heading-3 font-semibold text-ink hover:text-ucla-blue transition-colors"
+            className="inline-flex h-11 items-center text-base font-semibold text-black"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
@@ -98,34 +98,21 @@ const Navbar: React.FC<NavbarProps> = ({ className = '' }) => {
           </motion.button>
 
           {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="-mr-3 hidden md:flex items-center gap-2">
             {navItems.map((item) => {
               const active = displayActiveSection === item.id;
               return (
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item.id)}
-                  className={`relative px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200 ${
-                    active ? 'text-ink' : 'text-ink-soft hover:text-ink'
+                  className={`relative inline-flex h-11 items-center px-3 text-[15px] text-black decoration-1 underline-offset-[6px] hover:underline ${
+                    active ? 'underline' : ''
                   }`}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="nav-active"
-                      className="absolute inset-0 rounded-full bg-ink/[0.06]"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                  <span className="relative z-10">{item.label}</span>
+                  {item.label}
                 </button>
               );
             })}
-
-            <div className="ml-3">
-              <Button variant="primary" size="sm" magnetic onClick={() => handleNavClick('contact')}>
-                Get in touch
-              </Button>
-            </div>
           </div>
 
           {/* Mobile menu button */}
@@ -133,7 +120,7 @@ const Navbar: React.FC<NavbarProps> = ({ className = '' }) => {
             <motion.button
               ref={menuToggleRef}
               onClick={() => setIsMobileMenuOpen((open) => !open)}
-              className="inline-flex items-center justify-center h-11 w-11 -mr-2 rounded-lg text-ink hover:text-ucla-blue transition-colors"
+              className="inline-flex items-center justify-center h-11 w-11 -mr-3.5 rounded-lg text-black"
               whileTap={{ scale: 0.95 }}
               aria-label="Toggle navigation menu"
               aria-expanded={isMobileMenuOpen}
@@ -161,26 +148,18 @@ const Navbar: React.FC<NavbarProps> = ({ className = '' }) => {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
           >
-            <div className="px-4 pt-2 pb-5 space-y-1 bg-white/90 backdrop-blur-xl border-t border-hairline">
+            <div className="px-4 pt-2 pb-5 space-y-1 border-b border-black/15 bg-white">
               {navItems.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item.id)}
-                  className={`block w-full text-left px-4 py-3 rounded-lg text-base font-medium transition-colors ${
-                    displayActiveSection === item.id
-                      ? 'text-ucla-blue bg-surface'
-                      : 'text-ink-soft hover:text-ink hover:bg-surface'
+                  className={`block w-full px-2 py-3 text-left text-lg text-black decoration-1 underline-offset-[6px] ${
+                    displayActiveSection === item.id ? 'underline' : ''
                   }`}
                 >
                   {item.label}
                 </button>
               ))}
-              <button
-                onClick={() => handleNavClick('contact')}
-                className="block w-full text-left px-4 py-3 rounded-lg text-base font-medium text-white bg-ucla-blue hover:bg-accent-hover transition-colors mt-2"
-              >
-                Get in touch
-              </button>
             </div>
           </motion.div>
         )}

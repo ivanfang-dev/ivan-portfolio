@@ -1,205 +1,166 @@
 import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { Section, SectionHeader, Timeline } from '../index';
-import { EntryHeader, type TimelineEntry } from '../ui/Timeline';
-import { EASE } from '../../utils/motion';
+import SectionTitle from '../ui/SectionTitle';
+import TextLink from '../ui/TextLink';
 
-export interface ExperienceProps {
-  className?: string;
-}
-
-interface Involvement {
-  org: string;
+interface Entry {
+  place: string;
   role: string;
-  summary: string;
+  period?: string;
+  /** One point reads as a sentence; several become bullets. */
+  points: string[];
   links?: { label: string; href: string }[];
 }
 
-interface EducationEntry extends TimelineEntry {
-  involvement?: Involvement[];
-}
-
-// Work gets the full timeline; education sits beneath it in the same entry style, minus the rail.
-const entries: TimelineEntry[] = [
+// The strongest two or three points each. The resume further down the page has the full detail.
+const WORK: Entry[] = [
   {
-    id: 'amazon-sde-intern',
-    title: 'Software Development Engineer Intern',
-    organization: 'Amazon (AWS Marketplace Search)',
-    period: 'Jun 2026 – Sep 2026',
-    description: `Implemented an event-driven search-indexing pipeline in Java for a 350K-document catalog, retiring two legacy indexing services and cutting update staleness from 60 minutes to near real-time.
-    Built a concurrency-safe OpenSearch writer using optimistic concurrency control, so concurrent real-time and bulk-backfill writers cannot overwrite fresher data or resurrect deleted records.
-    Provisioned a multi-AZ OpenSearch domain with kNN vector fields for semantic search using AWS CDK, templated across 5 regions.
-    Developed a SQS-driven AWS Lambda consumer with dead-letter queues, partial-batch failure recovery, and idempotent processing.`,
-  },
-  {
-    id: 'intelligence-cubed-swe-intern',
-    title: 'Software Engineering Intern',
-    organization: 'Intelligence Cubed',
-    period: 'Mar 2026 – Jun 2026',
-    description: `Led a full frontend refactor from vanilla JavaScript to React + Tailwind CSS (shadcn/ui), establishing a unified design system and improving UI consistency across 10+ application modules.
-    Designed and implemented a centralized design token system (colors, spacing, typography), eliminating 11 legacy CSS files and enforcing scalable styling conventions.
-    Migrated complex UI flows (chat system, modals, navigation) to component-based architecture, improving maintainability and reducing UI-related technical debt.`,
-  },
-  {
-    id: 'founder-lioncity',
-    title: 'Founder',
-    organization: 'LionCity Tutors',
-    period: 'Jun 2025 – Present',
-    description: `Built and launched a full-stack tuition-matching platform, processing over 100 matching requests within the first three months.
-    Developed backend APIs using Express.js and MongoDB to handle tutor registration and parent requests.
-    Engineered a Telegram bot to automate tutor profile updates, streamlining communication for 400+ active tutors.`,
-  },
-  {
-    id: 'software-engineering-intern',
-    title: 'Software Engineering Intern',
-    organization: 'Archimedes Holdings',
-    period: 'May 2025 – Aug 2025',
-    description: `Boosted online visibility for Cat Paradise Hotel by developing SEO-optimized landing pages with Next.js and Tailwind CSS.
-    Integrated Playwright end-to-end tests into CI pipelines to ensure stability.
-    Built a data sync service linking Shopify's GraphQL API with Shopee's REST API, automating inventory across 200+ SKUs.`,
-  },
-  {
-    id: 'national-service',
-    title: 'National Service',
-    organization: 'Singapore Armed Forces',
-    period: '2023 – 2024',
-    description: `Completed two years of mandatory national service.`,
-  },
-  {
-    id: 'community-leader',
-    title: 'Community Leader',
-    organization: 'Taman Jurong Youth Network',
-    period: 'Jan 2022 – Mar 2023',
-    description: `Organized educational programs, workshops, and mentorship serving 200+ local youth.`,
-  },
-];
-
-const education: EducationEntry[] = [
-  {
-    id: 'ucla',
-    title: 'B.S. Computer Science',
-    organization: 'University of California, Los Angeles',
-    period: 'Expected graduation 2028',
-    description: "GPA 3.78 · Dean's List (Fall 2025) · Samueli Foundation Engineering Scholarship",
-    involvement: [
-      {
-        org: 'ACM Dev',
-        role: 'Developer',
-        summary:
-          "Helped build an in-house application portal for ACM's internship program, replacing a third-party Airtable workflow with a full-stack platform the club owns and maintains.",
-        links: [{ label: 'ACM Internship portal', href: 'https://members.uclaacm.com/internship' }],
-      },
-      {
-        org: 'Quantum Computing Student Association',
-        role: 'Web Developer',
-        summary: "Built the Quantum California event page and maintain the club's main site.",
-        links: [
-          { label: 'Quantum California', href: 'https://qdc-qcsa.org/quantum-california' },
-          { label: 'qcsa-ucla.org', href: 'https://www.qcsa-ucla.org/' },
-        ],
-      },
-      {
-        org: 'MentorSEAS',
-        role: 'Tech Lead',
-        summary: 'Leading the full site revamp for the program serving 1,100+ engineering students each year, and built the Python tool that matched 1,144 incoming students to 119 mentors.',
-        links: [{ label: 'mentorseas.seas.ucla.edu', href: 'https://mentorseas.seas.ucla.edu/' }],
-      },
+    place: 'Amazon',
+    role: 'Software engineering intern, AWS Marketplace Search',
+    period: 'Jun – Sep 2026',
+    points: [
+      'I built a Java pipeline on AWS that keeps search up to date for a catalog of 350,000 documents. It replaced two older services.',
+      'Changes used to take up to an hour to show up. Now they’re close to instant.',
+      'I made sure an older update can’t overwrite a newer one.',
+      'I set up the OpenSearch cluster for semantic search, ready to deploy in five regions.',
     ],
   },
   {
-    id: 'hwa-chong',
-    title: 'GCE A Levels',
-    organization: 'Hwa Chong Institution',
-    period: '2020 – 2022',
-    description: 'Perfect score (90/90 RP), top 10% nationwide',
+    place: 'Intelligence Cubed',
+    role: 'Software engineering intern',
+    period: 'Mar – Jun 2026',
+    points: [
+      'I led the move of the whole frontend from plain JavaScript to React and Tailwind, including the chat, pop-ups and navigation.',
+      'I set up one design system for its 10+ modules, which replaced 11 old CSS files.',
+    ],
+  },
+  {
+    place: 'LionCity Tutors',
+    role: 'Founder',
+    period: 'Jun 2025 – now',
+    points: [
+      'I built the website, the API and the Telegram bot for our 400+ tutors.',
+      'Parents ask for a tutor on the site, and tutors apply and update their profiles through the bot.',
+      'We’ve matched over 100 families in the last three months.',
+    ],
+  },
+  {
+    place: 'Archimedes Holdings',
+    role: 'Software engineering intern',
+    period: 'May – Aug 2025',
+    points: [
+      'I built a service that keeps stock in sync between Shopify and Shopee for over 200 products, so nobody has to update it by hand.',
+      'I added automated browser tests with Playwright to the build pipeline.',
+    ],
+  },
+  {
+    place: 'Singapore Armed Forces',
+    role: 'National Service',
+    period: '2023 – 2024',
+    points: ['I served two years of mandatory national service.'],
+  },
+  {
+    place: 'Taman Jurong Youth Network',
+    role: 'Community leader',
+    period: 'Jan 2022 – Mar 2023',
+    points: ['I organized workshops and mentoring for over 200 young people.'],
   },
 ];
 
-const ArrowUpRight: React.FC<{ className?: string }> = ({ className = '' }) => (
-  <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 17L17 7M17 7H8m9 0v9" />
-  </svg>
+const EDUCATION: Entry[] = [
+  {
+    place: 'UCLA',
+    role: 'B.S. Computer Science',
+    period: 'Graduating 2028',
+    points: ['My GPA is 3.78. I made the Dean’s List in Fall 2025 and have a Samueli Foundation engineering scholarship.'],
+  },
+  {
+    place: 'Hwa Chong Institution',
+    role: 'A Levels',
+    period: '2020 – 2022',
+    points: ['I got a perfect score, 90 out of 90.'],
+  },
+];
+
+const CLUBS: Entry[] = [
+  {
+    place: 'MentorSEAS',
+    role: 'Vice president, previously tech lead',
+    points: ['I help run the mentorship program, which serves over 1,100 engineering students each year.'],
+  },
+  {
+    place: 'ACM Dev',
+    role: 'Developer',
+    points: ['I helped build the application portal for ACM’s internship program, which used to run on Airtable.'],
+    links: [{ label: 'See the portal', href: 'https://members.uclaacm.com/internship' }],
+  },
+  {
+    place: 'Quantum Computing Student Association',
+    role: 'Web developer',
+    points: ['I built the page for their Quantum California event, and I look after the club’s main site.'],
+    links: [
+      { label: 'Quantum California', href: 'https://qdc-qcsa.org/quantum-california' },
+      { label: 'Club site', href: 'https://www.qcsa-ucla.org/' },
+    ],
+  },
+];
+
+const Entries: React.FC<{ entries: Entry[] }> = ({ entries }) => (
+  <ul className="space-y-14 sm:space-y-16">
+    {entries.map((entry) => (
+      <li key={entry.place} className="grid gap-x-8 gap-y-3 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div>
+          <h3 className="font-hanken text-balance text-2xl font-semibold leading-tight tracking-[-0.02em] sm:text-[1.75rem]">
+            {entry.place}
+          </h3>
+          <p className="mt-1.5 text-balance text-lg">{entry.role}</p>
+          {entry.period && <p className="text-lg text-[#5f6368]">{entry.period}</p>}
+        </div>
+        <div>
+          {entry.points.length > 1 ? (
+            <ul className="max-w-[33em] list-disc space-y-2 pl-5 text-pretty text-lg leading-relaxed">
+              {entry.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          ) : (
+            <p className="max-w-[33em] text-pretty text-lg leading-relaxed">{entry.points[0]}</p>
+          )}
+          {entry.links && (
+            <p className="mt-2 flex flex-wrap gap-x-7">
+              {entry.links.map((link) => (
+                <TextLink key={link.href} href={link.href}>
+                  {link.label}
+                </TextLink>
+              ))}
+            </p>
+          )}
+        </div>
+      </li>
+    ))}
+  </ul>
 );
 
-const Experience: React.FC<ExperienceProps> = ({ className = '' }) => {
-  const reduce = useReducedMotion();
-
-  return (
-    <Section id="experience" background="gray" padding="xl" animate={false} className={className}>
-      <div className="max-w-4xl mx-auto">
-        <SectionHeader
-          title="Where I've been"
-          align="left"
-          className="mb-14"
-        />
-        <Timeline entries={entries} />
-
-        <SectionHeader
-          title="Education"
-          align="left"
-          titleClassName="text-heading-1 text-ink"
-          className="mt-24 mb-12"
-        />
-        {/* Lines up with the timeline's text column from sm up; on phones there's
-            no rail to align with, so entries take the full width. */}
-        <div className="space-y-12 sm:pl-14">
-          {education.map((entry) => (
-            <motion.div
-              key={entry.id}
-              initial={reduce ? false : { opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
-              transition={{ duration: 0.6, ease: EASE }}
-            >
-              <EntryHeader {...entry} />
-              <p className="text-body-small text-ink-soft">{entry.description}</p>
-
-              {entry.involvement && (
-                // Phones: stacked cards. Tablets: one card per row, name beside
-                // summary. Desktop: three columns.
-                <ul className="mt-6 grid gap-3 lg:grid-cols-3">
-                  {entry.involvement.map((item) => (
-                    <li
-                      key={item.org}
-                      className="rounded-xl border border-hairline bg-white p-5 sm:grid sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] sm:gap-x-6 lg:flex lg:flex-col"
-                    >
-                      <div>
-                        {/* Weight on an inner span: .text-body-small's unlayered
-                            font-weight would beat a utility on the same element. */}
-                        <p className="text-body-small text-ink">
-                          <span className="font-semibold">{item.org}</span>
-                        </p>
-                        <p className="text-body-small text-ucla-blue">{item.role}</p>
-                      </div>
-                      <div className="mt-3 flex min-w-0 flex-col sm:mt-0 lg:mt-3 lg:flex-1">
-                        <p className="text-body-small text-ink-soft">{item.summary}</p>
-                        {item.links && (
-                          <div className="mt-4 flex flex-wrap gap-2 lg:mt-auto lg:pt-4">
-                            {item.links.map((link) => (
-                              <a
-                                key={link.href}
-                                href={link.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex h-8 max-w-full items-center gap-1 rounded-full bg-ucla-blue/[0.07] px-3 text-sm font-medium text-ucla-blue transition-colors hover:bg-ucla-blue/[0.13] pointer-coarse:h-11"
-                              >
-                                <span className="truncate">{link.label}</span>
-                                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
-                              </a>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </motion.div>
-          ))}
-        </div>
+const Experience: React.FC = () => (
+  <section id="experience" className="bg-white py-24 font-hanken text-black sm:py-36">
+    <div className="mx-auto max-w-[1168px] px-6">
+      <SectionTitle>Where I’ve worked</SectionTitle>
+      <div className="mt-14 sm:mt-20">
+        <Entries entries={WORK} />
       </div>
-    </Section>
-  );
-};
+      <div className="mt-28 sm:mt-40">
+        <SectionTitle>Where I’ve studied</SectionTitle>
+      </div>
+      <div className="mt-14 sm:mt-20">
+        <Entries entries={EDUCATION} />
+      </div>
+      <div className="mt-28 sm:mt-40">
+        <SectionTitle>Clubs</SectionTitle>
+      </div>
+      <div className="mt-14 sm:mt-20">
+        <Entries entries={CLUBS} />
+      </div>
+    </div>
+  </section>
+);
 
 export default Experience;
