@@ -29,7 +29,7 @@ function App() {
 
       {/* Scroll to top */}
       <motion.button
-        className="fixed bottom-8 right-8 z-40 grid place-items-center h-12 w-12 rounded-full bg-white/80 backdrop-blur border border-hairline text-ink shadow-lg hover:text-ucla-blue transition-colors"
+        className="fixed bottom-8 right-8 z-40 grid place-items-center h-12 w-12 rounded-full border border-black/20 bg-white text-black transition-colors hover:border-black"
         onClick={() => scrollToTop({ duration: 400 })}
         initial={{ opacity: 0, scale: 0 }}
         animate={{

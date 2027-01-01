@@ -1,4 +1,5 @@
 import React from 'react';
+import SectionTitle from '../ui/SectionTitle';
 import TextLink from '../ui/TextLink';
 
 const BASE = import.meta.env.BASE_URL;
@@ -29,9 +30,7 @@ const ProjectText: React.FC<ProjectTextProps> = ({ name, links, className = '', 
 const Projects: React.FC = () => (
   <section id="projects" className="bg-white py-24 font-hanken text-black sm:py-36">
     <div className="mx-auto max-w-[1168px] px-6">
-      <h2 className="font-hanken text-balance text-[clamp(2.25rem,4.6vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
-        More things I’ve built
-      </h2>
+      <SectionTitle>More things I’ve built</SectionTitle>
 
       <article className="mt-12 sm:mt-16">
         <img
@@ -50,8 +49,9 @@ const Projects: React.FC = () => (
             { label: 'See the code', href: 'https://github.com/uclamentorseas/mentorseas-newsite' },
           ]}
         >
-          MentorSEAS pairs every new UCLA engineer with an older student. I’m the tech lead, and we’re rebuilding the
-          site in Next.js. I also wrote the Python tool that matched 1,144 students with 119 mentors.
+          MentorSEAS pairs every new UCLA engineer with an older student. I was the tech lead for the
+          new Next.js site, and I’m now the vice president. I also helped match 1,144 students with 119 mentors, by major
+          and in roughly even groups.
         </ProjectText>
       </article>
 
@@ -73,8 +73,7 @@ const Projects: React.FC = () => (
               { label: 'See the code', href: 'https://github.com/ivanfang-dev/ENGR1-GD-Group-Project' },
             ]}
           >
-            I made this 2D adventure game with three other developers for a Unity class. It’s on itch.io if you want to
-            play it.
+            I made this 2D adventure game with three other developers for a Unity class. Deployed on itch.io.
           </ProjectText>
         </article>
 
@@ -95,8 +94,7 @@ const Projects: React.FC = () => (
             className="mt-7 space-y-3"
             links={[{ label: 'Visit the site', href: 'https://www.swipesatucla.com/' }]}
           >
-            UCLA students use it to buy and sell meal swipes. I worked on the frontend in Next.js, matching UCLA’s own
-            design.
+            Built so that UCLA students could buy and sell meal swipes. Made a 1:1 clone of UCLA's official UI with Next.js and Tailwind.
           </ProjectText>
         </article>
       </div>
