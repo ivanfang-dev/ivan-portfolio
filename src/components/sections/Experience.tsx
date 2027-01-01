@@ -5,7 +5,7 @@ import TextLink from '../ui/TextLink';
 interface Entry {
   place: string;
   role: string;
-  period: string;
+  period?: string;
   /** One point reads as a sentence; several become bullets. */
   points: string[];
   links?: { label: string; href: string }[];
@@ -74,27 +74,33 @@ const EDUCATION: Entry[] = [
     points: ['My GPA is 3.78. I made the Dean’s List in Fall 2025 and have a Samueli Foundation engineering scholarship.'],
   },
   {
+    place: 'Hwa Chong Institution',
+    role: 'A Levels',
+    period: '2020 – 2022',
+    points: ['I got a perfect score, 90 out of 90.'],
+  },
+];
+
+const CLUBS: Entry[] = [
+  {
+    place: 'MentorSEAS',
+    role: 'Vice president, previously tech lead',
+    points: ['I help run the mentorship program, which serves over 1,100 engineering students each year.'],
+  },
+  {
     place: 'ACM Dev',
-    role: 'Developer, UCLA',
-    period: '',
+    role: 'Developer',
     points: ['I helped build the application portal for ACM’s internship program, which used to run on Airtable.'],
     links: [{ label: 'See the portal', href: 'https://members.uclaacm.com/internship' }],
   },
   {
     place: 'Quantum Computing Student Association',
-    role: 'Web developer, UCLA',
-    period: '',
+    role: 'Web developer',
     points: ['I built the page for their Quantum California event, and I look after the club’s main site.'],
     links: [
       { label: 'Quantum California', href: 'https://qdc-qcsa.org/quantum-california' },
       { label: 'Club site', href: 'https://www.qcsa-ucla.org/' },
     ],
-  },
-  {
-    place: 'Hwa Chong Institution',
-    role: 'A Levels',
-    period: '2020 – 2022',
-    points: ['I got a perfect score, 90 out of 90.'],
   },
 ];
 
@@ -146,6 +152,12 @@ const Experience: React.FC = () => (
       </div>
       <div className="mt-14 sm:mt-20">
         <Entries entries={EDUCATION} />
+      </div>
+      <div className="mt-28 sm:mt-40">
+        <SectionTitle>Clubs</SectionTitle>
+      </div>
+      <div className="mt-14 sm:mt-20">
+        <Entries entries={CLUBS} />
       </div>
     </div>
   </section>

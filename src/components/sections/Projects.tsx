@@ -30,9 +30,33 @@ const ProjectText: React.FC<ProjectTextProps> = ({ name, links, className = '', 
 const Projects: React.FC = () => (
   <section id="projects" className="bg-white py-24 font-hanken text-black sm:py-36">
     <div className="mx-auto max-w-[1168px] px-6">
-      <SectionTitle>More things I’ve built</SectionTitle>
+      <SectionTitle>Things I’ve built</SectionTitle>
 
       <article className="mt-12 sm:mt-16">
+        {/* The page is white, so the screenshot needs an edge. */}
+        <img
+          src={`${BASE}LionCityHome.webp`}
+          alt="The LionCity Tutors homepage, headed The Right Tutor. Matched in hours."
+          width={2240}
+          height={1255}
+          loading="lazy"
+          className="h-auto w-full rounded-lg border border-black/15"
+        />
+        <ProjectText
+          name="LionCity Tutors"
+          className="mt-7 grid gap-x-8 gap-y-3 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+          links={[
+            { label: 'Visit LionCity Tutors', href: 'https://www.lioncitytutors.com/' },
+            { label: 'See the code', href: 'https://github.com/ivanfang-dev/lioncity-tutors' },
+          ]}
+        >
+          Parents ask for a tutor on the site. The hard part is finding the right one out of more than 400, so I built a
+          system that filters tutors by subject, area and budget, ranks them, and messages the best fits on Telegram. We
+          then send the parent a shortlist.
+        </ProjectText>
+      </article>
+
+      <article className="mt-24 sm:mt-32">
         <img
           src={`${BASE}MentorSEAS.webp`}
           alt="The MentorSEAS homepage, headed Welcome to UCLA Engineering"

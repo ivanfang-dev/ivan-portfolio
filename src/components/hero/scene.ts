@@ -35,8 +35,19 @@ export const ramp = (v: number, a: number, b: number) => clamp01((v - a) / (b - 
 const smooth = (x: number) => x * x * (3 - 2 * x);
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
+/* [scroll progress, minutes]. The clock runs at an uneven speed so each yes gets
+   about the same amount of scrolling, however close together they really came. */
+const CLOCK: Point[] = [[0.42, 0], [0.45, 1], [0.5, 26], [0.56, 34], [0.62, 38], [0.68, 45]];
+
 /** Minutes on the clock at scroll progress p. */
-export const minutesAt = (p: number) => (p < 0.45 ? ramp(p, 0.42, 0.45) : 1 + 44 * ramp(p, 0.45, 0.67));
+export const minutesAt = (p: number) => {
+  const next = CLOCK.findIndex(([at]) => p < at);
+  if (next === 0) return 0;
+  if (next < 0) return CLOCK[CLOCK.length - 1][1];
+  const [p0, m0] = CLOCK[next - 1];
+  const [p1, m1] = CLOCK[next];
+  return mix(m0, m1, ramp(p, p0, p1));
+};
 
 export const captionAt = (minutes: number) => {
   if (minutes >= 44.99) return 'The parent gets three tutors to choose from.';
@@ -44,7 +55,7 @@ export const captionAt = (minutes: number) => {
   if (minutes >= 34) return 'Two say yes.';
   if (minutes >= 26) return 'One says yes.';
   if (minutes >= 1) return 'We message 14 tutors nearby.';
-  return 'A parent in Punggol asks for an English tutor.';
+  return 'A parent asks for an English tutor.';
 };
 
 export const formatMinutes = (m: number) => `${Math.floor(m + 0.01)} min`;

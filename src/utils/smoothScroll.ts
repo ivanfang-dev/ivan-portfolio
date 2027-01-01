@@ -70,12 +70,22 @@ const smoothScrollTo = (
   });
 };
 
-// Matches the fixed navbar height (h-16 = 64px) so sections land flush beneath it.
-export const scrollToSection = (sectionId: string, offset: number = 64): Promise<void> => {
+const NAVBAR_HEIGHT = 64; // h-16
+const GAP_BELOW_NAVBAR = 40;
+
+/**
+ * Lands with the section's content a small gap below the navbar. Sections have
+ * generous top padding, so stopping at their edge would leave the heading far down
+ * the screen.
+ */
+export const scrollToSection = (sectionId: string): Promise<void> => {
+  const section = document.getElementById(sectionId);
+  const paddingTop = section ? parseFloat(getComputedStyle(section).paddingTop) || 0 : 0;
+
   return smoothScrollTo(`#${sectionId}`, {
     duration: 500,
     easing: easingFunctions.easeOut,
-    offset,
+    offset: NAVBAR_HEIGHT - Math.max(0, paddingTop - GAP_BELOW_NAVBAR),
   });
 };
 

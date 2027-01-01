@@ -202,7 +202,7 @@ const StillHero: React.FC = () => (
     <Still progress={0.7} at={ASK_AT}>
       <p className={CLOCK}>45 min</p>
       <p className={SAY}>
-        {TUTORS_LINE} A parent in Punggol asked for one, we messaged 14 nearby, and three said yes.
+        {TUTORS_LINE} A parent asked for one, we messaged 14 nearby, and three said yes.
       </p>
     </Still>
     <Still progress={1} at={LOW}>
