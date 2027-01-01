@@ -112,7 +112,7 @@ const Entries: React.FC<{ entries: Entry[] }> = ({ entries }) => (
           <h3 className="font-hanken text-balance text-2xl font-semibold leading-tight tracking-[-0.02em] sm:text-[1.75rem]">
             {entry.place}
           </h3>
-          <p className="mt-1.5 text-lg">{entry.role}</p>
+          <p className="mt-1.5 text-balance text-lg">{entry.role}</p>
           {entry.period && <p className="text-lg text-[#5f6368]">{entry.period}</p>}
         </div>
         <div>

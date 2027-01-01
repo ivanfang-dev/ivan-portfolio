@@ -79,7 +79,7 @@ const Navbar: React.FC<NavbarProps> = ({ className = '' }) => {
   return (
     <motion.nav
       className={`fixed top-0 left-0 right-0 z-50 font-hanken transition-colors duration-300 ${
-        isScrolled ? 'bg-white/85 backdrop-blur-xl' : 'bg-transparent'
+        isMobileMenuOpen ? 'bg-white' : isScrolled ? 'bg-white/85 backdrop-blur-xl' : 'bg-transparent'
       } ${className}`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
@@ -120,7 +120,7 @@ const Navbar: React.FC<NavbarProps> = ({ className = '' }) => {
             <motion.button
               ref={menuToggleRef}
               onClick={() => setIsMobileMenuOpen((open) => !open)}
-              className="inline-flex items-center justify-center h-11 w-11 -mr-2 rounded-lg text-black"
+              className="inline-flex items-center justify-center h-11 w-11 -mr-3.5 rounded-lg text-black"
               whileTap={{ scale: 0.95 }}
               aria-label="Toggle navigation menu"
               aria-expanded={isMobileMenuOpen}
@@ -148,7 +148,7 @@ const Navbar: React.FC<NavbarProps> = ({ className = '' }) => {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
           >
-            <div className="px-4 pt-2 pb-5 space-y-1 bg-white">
+            <div className="px-4 pt-2 pb-5 space-y-1 border-b border-black/15 bg-white">
               {navItems.map((item) => (
                 <button
                   key={item.id}

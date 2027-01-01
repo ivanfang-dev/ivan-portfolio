@@ -103,7 +103,7 @@ const Projects: React.FC = () => (
 
         <article className="md:col-span-4 md:col-start-9">
           {/* It's a phone site, so show it on one. */}
-          <div className="max-w-[17.5rem] rounded-[2.5rem] bg-black p-2.5">
+          <div className="mx-auto max-w-[17.5rem] rounded-[2.5rem] bg-black p-2.5 md:mx-0">
             <img
               src={`${BASE}swipes.webp`}
               alt="The UCLA Meal Swipes home screen, listing two places to order from"

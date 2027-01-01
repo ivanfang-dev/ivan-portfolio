@@ -113,7 +113,7 @@ const ExplosiveImage: React.FC<ExplosiveImageProps> = ({
       : clicks > 0
         ? remaining === 1
           ? 'One more! 🐾'
-          : `${remaining} more clicks 🐾`
+          : `${remaining} more to go 🐾`
         : hint
           ? 'Psst, someone wants to say hi 🐾'
           : null;
@@ -134,7 +134,7 @@ const ExplosiveImage: React.FC<ExplosiveImageProps> = ({
         type="button"
         onClick={handleClick}
         aria-label={revealed ? `${surpriseAlt}. Click to switch back.` : `${alt}. Click a few times for a surprise.`}
-        className="relative block w-full aspect-square rounded-full cursor-pointer"
+        className="relative block w-full aspect-square touch-manipulation rounded-full cursor-pointer"
         whileHover={reduce ? undefined : { scale: 1.02 }}
         transition={{ duration: 0.3, ease: EASE }}
       >

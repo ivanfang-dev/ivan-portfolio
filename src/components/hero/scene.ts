@@ -148,9 +148,14 @@ export function createScene(canvas: HTMLCanvasElement, { still = false } = {}) {
     const lines = wide ? ['Ivan Fang'] : ['Ivan', 'Fang'];
     pg.font = `600 100px ${FONT}`;
     const widest = Math.max(...lines.map((l) => pg.measureText(l).width - 4 * l.length));
-    const size = Math.min((100 * (W - 2 * margin)) / widest, H * (wide ? 0.36 : 0.2), wide ? 230 : 155);
+    // On short phones, shrink the name to fit between the navbar and the text at 52%.
+    const tallest = wide ? H * 0.36 : Math.min(H * 0.2, (H * 0.52 - 92) / 1.92);
+    const size = Math.min((100 * (W - 2 * margin)) / widest, tallest, wide ? 230 : 155);
     const lineHeight = size * 0.98;
-    const baseline = H * (wide ? 0.43 : 0.29) + size * 0.33 - ((lines.length - 1) * lineHeight) / 2;
+    const baseline = Math.max(
+      H * (wide ? 0.43 : 0.29) + size * 0.33 - ((lines.length - 1) * lineHeight) / 2,
+      80 + size * 0.72,
+    );
     writeName = (ctx) => {
       ctx.font = `600 ${size}px ${FONT}`;
       let y = baseline;
@@ -184,9 +189,11 @@ export function createScene(canvas: HTMLCanvasElement, { still = false } = {}) {
 
   /** The whole island, then in on Punggol, then back out. */
   function cameraAt(p: number) {
-    const farUnit = Math.min((W * (wide ? 0.84 : 0.94)) / 104, (H * 0.56) / 49);
+    // Keep the whole island between the navbar and the closing text, even on a phone held sideways.
+    const textTop = H * 0.92 - 130;
+    const farUnit = Math.min((W * (wide ? 0.84 : 0.94)) / 104, Math.min(H * 0.56, textTop - 72) / 49);
     const nearUnit = wide ? Math.min((W * 0.6) / 22, (H * 0.8) / 16) : (W * 0.92) / 22;
-    const far = { x: W / 2 - 52 * farUnit, y: H * (wide ? 0.4 : 0.36) - 24.5 * farUnit };
+    const far = { x: W / 2 - 52 * farUnit, y: Math.min(H * (wide ? 0.4 : 0.36), textTop - 24.5 * farUnit) - 24.5 * farUnit };
     const near = { x: W * (wide ? 0.67 : 0.5) - 64.5 * nearUnit, y: H * (wide ? 0.5 : 0.34) - 15.3 * nearUnit };
     const zoom = smooth(ramp(p, 0.31, 0.41)) * (1 - smooth(ramp(p, 0.73, 0.85)));
     const unit = farUnit * (nearUnit / farUnit) ** zoom;

@@ -29,7 +29,7 @@ function App() {
 
       {/* Scroll to top */}
       <motion.button
-        className="fixed bottom-8 right-8 z-40 grid place-items-center h-12 w-12 rounded-full border border-black/20 bg-white text-black transition-colors hover:border-black"
+        className="fixed bottom-6 right-6 z-40 sm:bottom-8 sm:right-8 grid place-items-center h-12 w-12 rounded-full border border-black/20 bg-white text-black transition-colors hover:border-black"
         onClick={() => scrollToTop({ duration: 400 })}
         initial={{ opacity: 0, scale: 0 }}
         animate={{
@@ -39,6 +39,8 @@ function App() {
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.92 }}
         aria-label="Scroll to top"
+        aria-hidden={activeSection === 'hero'}
+        tabIndex={activeSection === 'hero' ? -1 : undefined}
       >
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />

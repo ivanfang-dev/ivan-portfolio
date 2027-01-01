@@ -12,11 +12,11 @@ const Footer: React.FC = () => (
       </h2>
       <a
         href={`mailto:${EMAIL}`}
-        className="mt-3 inline-block text-[clamp(2.2rem,9.2vw,7.5rem)] font-semibold leading-[1.15] tracking-[-0.045em] decoration-[0.05em] underline-offset-[0.12em] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+        className="mt-2 inline-block py-1 text-[clamp(2rem,9.2vw,7.5rem)] font-semibold leading-[1.15] tracking-[-0.045em] decoration-[0.05em] underline-offset-[0.12em] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
       >
         {EMAIL}
       </a>
-      <div className="mt-8 flex flex-wrap gap-x-8">
+      <div className="mt-7 flex flex-wrap gap-x-5 sm:gap-x-8">
         <CopyEmailButton email={EMAIL} />
         <TextLink href="https://linkedin.com/in/ivan-fang-dev">LinkedIn</TextLink>
         <TextLink href="https://github.com/ivanfang-dev">GitHub</TextLink>

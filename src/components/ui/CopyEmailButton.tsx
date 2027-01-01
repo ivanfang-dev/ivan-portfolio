@@ -56,7 +56,7 @@ const CopyEmailButton: React.FC<CopyEmailButtonProps> = ({ email, className = ''
       <button
         type="button"
         onClick={handleClick}
-        className={`inline-flex min-h-11 min-w-[6.5rem] items-center text-lg underline decoration-1 underline-offset-[5px] hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black ${className}`}
+        className={`inline-flex min-h-11 min-w-[5.6rem] items-center text-lg underline decoration-1 underline-offset-[5px] hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black ${className}`}
       >
         {label}
       </button>
